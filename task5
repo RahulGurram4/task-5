@@ -1,0 +1,129 @@
+
+# Task 1: User Info Manager (Functions + Dictionary)
+
+users = []
+
+def add_user(name, age, role):
+    name = name.title()
+    user = {"name": name, "age": age, "role": role}
+    users.append(user)
+    print("User Added:", user)
+
+def show_users():
+    print("\n------ Users List ------")
+    for i, user in enumerate(users, start=1):
+        print(f"{i}. {user['name']}")
+    print("------------------------")
+
+add_user('rahul', 27, 'UI/UX Designer')
+add_user('rohan', 28, 'web Developer')
+add_user('sai', 23, 'cloud Engineer')
+
+show_users()
+
+
+
+# Task 2: Dynamic Calculator (*args)
+
+
+def calculate_total(*nums):
+    total = 0
+    for n in nums:
+        total += n
+
+    avg = total / len(nums)
+    return f"Sum: {total}, Avg: {avg}"
+
+print(calculate_total(1,2,3,4,5,6,7,8,9,10))
+
+
+
+
+#  Task 3: Keyword Config System (**kwargs)
+
+
+def system_config(**data):
+    print("\nSystem Configuration:")
+    for key, value in data.items():
+        print(f"{key} = {value}")
+
+system_config(mode="debug", version="1.0")
+system_config(mode="recover", version="2.6")
+
+
+
+
+# Task 4: Factorial Service (Recursion)
+
+
+
+def factorial(n):
+
+    if n < 0: # This condition handles Negative Numbers
+        return 'No Factorial Exists for Negative Numbers'
+    
+    if n == 0: # This condition handles 0
+        return 1
+    
+    return n * factorial(n-1)
+
+print(factorial(-2))
+print(factorial(2))
+
+
+
+# Task 5: Memory Optimization (Generator)
+
+def square_list(n):
+    return [i*i for i in range(n)]
+def square_generator(n):
+    for i in range(n):
+        yield i*i
+lst = square_list(5)
+gen = square_generator(5)
+print("List Output:", lst)
+
+print("\nGenerator Output:")
+for val in gen:
+    print(val)
+print("\nType of List:", type(lst))
+print("Type of Generator:", type(gen))
+
+
+
+
+
+
+# Task 6: Exception Handling Module
+
+num = 100
+den = 0
+
+try:
+    result = num / den
+    print(result)
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero")
+finally:
+    print("Program Completed.")
+
+
+
+#  Task 7: File Handling
+
+user_details = "Name: rahul, Role: CLOUD ENGINEER, Department: Software Development"
+
+with open("team_data.txt", "w") as file:
+    file.write(user_details)
+    print("Data successfully written to team_data.txt")
+print("\nReading file content:")
+with open("team_data.txt", "r") as file:
+    content = file.read()
+    print(content)
+if file.closed:
+    print("\nThe file is confirmed CLOSED.")
+else:
+    print("\nThe file is still OPEN.")
+
+
+
